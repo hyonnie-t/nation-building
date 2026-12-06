@@ -264,6 +264,13 @@ const PART2 = {
 /* 3부: 모둠 열강 보스 레이드(정리, 평가 아님). 2부에 낸 카드를 포털 기록에서 불러온다. 2026-10-29 효니 설계로 1:1 대결에서 바꿨다.
  * 같은 편으로 같은 적과 싸우게 해서 «모두 나라를 지키고 바꾸려 했다»를 규칙으로 전한다. 쓰러진 카드가 동료를 강하게 하는 건 게임 장치일 뿐,
  * «뜻이 이어졌다» 같은 역사 평가 문장은 쓰지 않는다. 일본 이벤트 문구 근거: 179쪽(페리), 182쪽(청일 전쟁), 184쪽(제국주의 국가의 대열). */
+// 받침 보고 조사 고르기(«타이는»·«조선은»). 끝이 한글이 아니면 «은(는)»처럼 둘 다 적는다.
+function nbJosa(w, withB, noB) {
+  const c = String(w).replace(/[»«"'”’)\]\s]+$/, "").slice(-1).charCodeAt(0);
+  if (!(c >= 0xac00 && c <= 0xd7a3)) return w + withB + "(" + noB + ")";
+  return w + ((c - 0xac00) % 28 ? withB : noB);
+}
+
 const PART3 = {
   loadingMsg: "지난 시간에 낸 카드를 불러오는 중이야…",
   setupTitle: "모둠원 카드 불러오기",
@@ -301,7 +308,7 @@ const PART3 = {
   skillHeal: "🤝 힘 보태기",
   skillFull: "모두 HP 가득",
   tapNext: "▼ 눌러서 다음",
-  ask: r => r + "은(는) 무엇을 할까?",
+  ask: r => nbJosa(r, "은", "는") + " 무엇을 할까?",
   moveInfo: (mv, lead, per) => "필살기 «" + mv + "» — 개혁 추진력 ★" + lead + " × " + per + " + 주사위",
   turnStat: (fallen, turns) => "쓰러진 카드 " + fallen + " · 열강 차례 " + turns + "회",
   rulesBtn: "📖 규칙",
@@ -309,7 +316,7 @@ const PART3 = {
   quizRegionQ: "이 단서는 어느 지역의 이야기일까?",
   quizColQ: "이 단서는 «당한 일 · 대응 · 결과·한계» 가운데 어느 칸일까?",
   quizTimer: s => "⏱ " + s + "초",
-  quizFor: label => "맞히면 " + label + "을(를) 풀 위력으로, 틀리면 위력 " + Math.round(RAID.quizWrongMul * 100) + "%로 쓴다.",
+  quizFor: label => "맞히면 " + nbJosa(label, "을", "를") + " 풀 위력으로, 틀리면 위력 " + Math.round(RAID.quizWrongMul * 100) + "%로 쓴다.",
   quizOk: "정답! 풀 위력으로 간다.",
   quizNo: (name, page, pct, timeout) => (timeout ? "시간 초과. " : "아쉽다. ") + "답은 «" + name + "» — 교과서 " + page + "쪽을 펴 봐. 이번 기술은 위력 " + pct + "%.",
   closeBtn: "닫기",
